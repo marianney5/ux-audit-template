@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UX Audit Template — Enterprise Application</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1a1a1a;
+      --ink-muted: #4a4a4a;
+      --ink-light: #6b6b6b;
+      --surface: #f8f8f8;
+      --border: #e0e0e0;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --critical: #dc2626;
+      --high: #ea580c;
+      --medium: #ca8a04;
+      --low: #16a34a;
+      --white: #ffffff;
+      --font: 'DM Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font);
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--ink);
+      background: var(--surface);
+      margin: 0;
+      padding: 2rem;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Header */
+    .audit-header {
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .audit-header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin: 0 0 0.25rem 0;
+      letter-spacing: -0.02em;
+    }
+
+    .audit-header .meta {
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+
+    .audit-header .meta span {
+      margin-right: 1.5rem;
+    }
+
+    .audit-date-input {
+      font-family: var(--font);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      padding: 0.2rem 0;
+      cursor: pointer;
+    }
+
+    .audit-date-input:hover {
+      border-bottom-color: var(--ink-light);
+    }
+
+    .audit-date-input:focus {
+      outline: none;
+      border-bottom-color: var(--accent);
+    }
+
+    /* Section blocks */
+    section {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      break-inside: avoid;
+    }
+
+    section h2 {
+      font-size: 1rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      margin: 0 0 1rem 0;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Page / Screen name */
+    .page-name input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 1.25rem;
+      font-weight: 600;
+      padding: 0.5rem 0;
+      border: none;
+      border-bottom: 2px solid var(--border);
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .page-name input::placeholder {
+      color: var(--ink-light);
+    }
+
+    .page-name input:focus {
+      outline: none;
+      border-bottom-color: var(--accent);
+    }
+
+    /* Attachments */
+    .attach-controls {
+      margin-top: 0.5rem;
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .attach-row {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .attach-button,
+    .secondary-button {
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.35rem 0.6rem;
+      cursor: pointer;
+    }
+
+    .attach-button:hover,
+    .secondary-button:hover {
+      border-color: var(--ink-light);
+    }
+
+    .attached-image {
+      width: 100%;
+      max-height: 360px;
+      display: none;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      object-fit: contain;
+      background: var(--surface);
+    }
+
+    .caption-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.8125rem;
+      padding: 0.4rem 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      display: none;
+    }
+
+    /* Dropdowns (consistent) */
+    .select-control {
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      padding: 0.35rem 0.5rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      min-width: 5.5rem;
+      line-height: 1.2;
+    }
+
+    /* Issues table */
+    .issues-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+
+    .issues-table th,
+    .issues-table td {
+      text-align: left;
+      padding: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .issues-table th {
+      font-weight: 600;
+      color: var(--ink-muted);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .issues-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .severity {
+      display: inline-block;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .severity-critical { background: #fef2f2; color: var(--critical); }
+    .severity-high     { background: #fff7ed; color: var(--high); }
+    .severity-medium   { background: #fefce8; color: var(--medium); }
+    .severity-low      { background: #f0fdf4; color: var(--low); }
+
+    /* Heuristics */
+    .heuristics-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .heuristics-list li {
+      padding: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .heuristics-list li:last-child {
+      border-bottom: none;
+    }
+
+    .heuristic-num {
+      flex-shrink: 0;
+      width: 1.5rem;
+      height: 1.5rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .heuristic-content {
+      flex: 1;
+    }
+
+    .heuristic-title {
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .heuristic-desc {
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .heuristic-violation {
+      font-size: 0.875rem;
+      color: var(--ink);
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .status-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .fail-only {
+      display: none;
+      width: 100%;
+      margin-top: 0.5rem;
+      gap: 0.5rem;
+    }
+
+    .is-fail .fail-only {
+      display: grid;
+    }
+
+    .fail-only-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .fix-text {
+      width: 100%;
+      min-height: 2.5rem;
+      font-family: inherit;
+      font-size: 0.875rem;
+      padding: 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      resize: vertical;
+    }
+
+    .heuristic-violation textarea {
+      width: 100%;
+      min-height: 2.5rem;
+      font-family: inherit;
+      font-size: 0.875rem;
+      padding: 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      resize: vertical;
+    }
+
+    .heuristic-violation textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    /* WCAG is rendered using the same list layout as heuristics */
+    .wcag-checklist { display: none; }
+
+    .wcag-status-select,
+    .heuristic-status-select,
+    .severity-select,
+    .issue-priority-select,
+    .heuristic-severity-select,
+    .heuristic-priority-select,
+    .wcag-severity-select,
+    .wcag-priority-select {
+      /* also carry .select-control in markup; this is fallback */
+      font-family: inherit;
+    }
+
+    .wcag-status-pass,
+    .heuristic-status-pass {
+      border-color: #16a34a;
+      color: #166534;
+      background: #f0fdf4;
+    }
+
+    .wcag-status-fail,
+    .heuristic-status-fail {
+      border-color: #dc2626;
+      color: #b91c1c;
+      background: #fef2f2;
+    }
+
+    .wcag-status-na,
+    .heuristic-status-na {
+      border-color: #d4d4d4;
+      color: var(--ink-light);
+      background: #f5f5f5;
+    }
+
+    .wcag-level {
+      font-size: 0.7rem;
+      padding: 0.15rem 0.4rem;
+      border-radius: 3px;
+      background: var(--surface);
+      color: var(--ink-muted);
+      margin-left: 0.5rem;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    /* Priority summary (auto-generated) */
+    .priority-summary {
+      font-size: 0.9375rem;
+    }
+
+    .priority-summary-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .priority-summary-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .priority-summary-group h3 {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      margin: 0 0 0.5rem 0;
+    }
+
+    .priority-summary-group ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .priority-summary-group li {
+      padding: 0.4rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9375rem;
+    }
+
+    .priority-summary-group li:last-child {
+      border-bottom: none;
+    }
+
+    .priority-summary-group .item-type {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--ink-light);
+      margin-right: 0.5rem;
+    }
+
+    .priority-summary-empty {
+      color: var(--ink-light);
+      font-style: italic;
+      padding: 0.75rem 0;
+    }
+
+    .priority-p1 { color: var(--critical); }
+    .priority-p2 { color: var(--high); }
+    .priority-p3 { color: var(--medium); }
+
+    /* Add row buttons */
+    .add-row,
+    .print-button {
+      margin-top: 0.75rem;
+      font-size: 0.875rem;
+      color: var(--accent);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 500;
+      padding: 0.25rem 0;
+    }
+
+    .add-row:hover,
+    .print-button:hover {
+      text-decoration: underline;
+    }
+
+    .header-actions {
+      margin-top: 0.5rem;
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .header-actions .secondary-button {
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    .header-actions .secondary-button:hover {
+      border-color: var(--ink-light);
+    }
+
+    /* (legacy select styling removed in favor of .select-control) */
+
+    /* Print styles */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+        max-width: none;
+      }
+
+      section {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #ccc;
+        margin-bottom: 1rem;
+      }
+
+      .add-row,
+      .print-button,
+      .secondary-button,
+      .attach-button {
+        display: none;
+      }
+
+      .audit-header {
+        break-after: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="audit-header">
+    <h1>UX Audit — Enterprise Application</h1>
+    <div class="meta">
+      <span>Application: <strong contenteditable="plaintext-only">[Application name]</strong></span>
+      <span>Auditor: <strong contenteditable="plaintext-only">[Name]</strong></span>
+      <span>Date: <input type="date" aria-label="Audit date" class="audit-date-input"></span>
+      <button type="button" class="print-button" onclick="window.print()">Save as PDF</button>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="secondary-button" id="save-progress">Save Progress</button>
+      <button type="button" class="secondary-button" id="load-progress">Load Progress</button>
+      <input type="file" id="load-progress-file" accept="application/json" style="display:none">
+    </div>
+  </header>
+
+  <section class="page-name">
+    <h2>Page / Screen name</h2>
+    <input type="text" placeholder="e.g. Dashboard, Order list, Settings → Profile" aria-label="Page or screen name">
+  </section>
+
+  <section>
+    <h2>Current state issues</h2>
+    <p style="margin: 0 0 1rem 0; font-size: 0.875rem; color: var(--ink-muted);">
+      Document observed issues with severity: Critical, High, Medium, Low.
+    </p>
+    <table class="issues-table">
+      <thead>
+        <tr>
+          <th style="width: 8rem;">Severity</th>
+          <th style="width: 7rem;">Priority</th>
+          <th>Issue description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <select class="severity-select select-control" aria-label="Severity">
+              <option value="critical">Critical</option>
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+            </select>
+          </td>
+          <td>
+            <select class="issue-priority-select select-control" aria-label="Priority">
+              <option value="p1">P1</option>
+              <option value="p2" selected>P2</option>
+              <option value="p3">P3</option>
+            </select>
+          </td>
+          <td>
+            <textarea placeholder="Describe the issue…" rows="2" class="issue-desc" style="width:100%; font-family:inherit; font-size:inherit; padding:0.5rem; border:1px solid var(--border); border-radius:4px; resize:vertical;"></textarea>
+            <textarea placeholder="Recommended fix…" rows="2" class="issue-fix" style="width:100%; margin-top:0.5rem; font-family:inherit; font-size:inherit; padding:0.5rem; border:1px solid var(--border); border-radius:4px; resize:vertical;"></textarea>
+            <div class="attach-controls" data-attach-scope="issue"></div>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <select class="severity-select select-control" aria-label="Severity">
+              <option value="critical">Critical</option>
+              <option value="high">High</option>
+              <option value="medium" selected>Medium</option>
+              <option value="low">Low</option>
+            </select>
+          </td>
+          <td>
+            <select class="issue-priority-select select-control" aria-label="Priority">
+              <option value="p1">P1</option>
+              <option value="p2" selected>P2</option>
+              <option value="p3">P3</option>
+            </select>
+          </td>
+          <td>
+            <textarea placeholder="Describe the issue…" rows="2" class="issue-desc" style="width:100%; font-family:inherit; font-size:inherit; padding:0.5rem; border:1px solid var(--border); border-radius:4px; resize:vertical;"></textarea>
+            <textarea placeholder="Recommended fix…" rows="2" class="issue-fix" style="width:100%; margin-top:0.5rem; font-family:inherit; font-size:inherit; padding:0.5rem; border:1px solid var(--border); border-radius:4px; resize:vertical;"></textarea>
+            <div class="attach-controls" data-attach-scope="issue"></div>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <select class="severity-select select-control" aria-label="Severity">
+              <option value="critical">Critical</option>
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low" selected>Low</option>
+            </select>
+          </td>
+          <td>
+            <select class="issue-priority-select select-control" aria-label="Priority">
+              <option value="p1">P1</option>
+              <option value="p2">P2</option>
+              <option value="p3" selected>P3</option>
+            </select>
+          </td>
+          <td>
+            <textarea placeholder="Describe the issue…" rows="2" class="issue-desc" style="width:100%; font-family:inherit; font-size:inherit; padding:0.5rem; border:1px solid var(--border); border-radius:4px; resize:vertical;"></textarea>
+            <textarea placeholder="Recommended fix…" rows="2" class="issue-fix" style="width:100%; margin-top:0.5rem; font-family:inherit; font-size:inherit; padding:0.5rem; border:1px solid var(--border); border-radius:4px; resize:vertical;"></textarea>
+            <div class="attach-controls" data-attach-scope="issue"></div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <button type="button" class="add-row" onclick="addIssueRow()">+ Add issue</button>
+  </section>
+
+  <section>
+    <h2>Heuristic violations (Nielsen’s 10)</h2>
+    <p style="margin: 0 0 1rem 0; font-size: 0.875rem; color: var(--ink-muted);">
+      Note violations for each heuristic. Leave blank if not applicable.
+    </p>
+    <ol class="heuristics-list">
+      <li>
+        <span class="heuristic-num">1</span>
+        <div class="heuristic-content">
+          <div class="heuristic-title">Visibility of system status</div>
+          <div class="heuristic-desc">Keep users informed through appropriate feedback within a reasonable time.</div>
+          <div class="heuristic-violation" data-kind="heuristic">
+            <div class="status-row">
+              <select class="heuristic-status-select select-control" aria-label="Status">
+                <option value="na">N/A</option>
+                <option value="pass">Pass</option>
+                <option value="fail">Fail</option>
+              </select>
+              <div class="fail-only">
+                <div class="fail-only-row">
+                <select class="heuristic-severity-select select-control" aria-label="Severity">
+                  <option value="critical">Critical</option>
+                  <option value="high">High</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="low">Low</option>
+                </select>
+                <select class="heuristic-priority-select select-control" aria-label="Priority">
+                  <option value="p1">P1</option>
+                  <option value="p2" selected>P2</option>
+                  <option value="p3">P3</option>
+                </select>
+                </div>
+                <textarea placeholder="Recommended fix (only when Fail)..." rows="2" class="fix-text heuristic-fix-text"></textarea>
+              </div>
+            </div>
+            <textarea placeholder="Notes / evidence (shown in summary when Fail)" rows="1" class="heuristic-desc-text"></textarea>
+            <div class="attach-controls" data-attach-scope="heuristic"></div>
+          </div>
+        </div>
+      </li>
+      <li>
+        <span class="heuristic-num">2</span>
+        <div class="heuristic-content">
+          <div class="heuristic-title">Match between system and the real world</div>
+          <div class="heuristic-desc">Use familiar concepts, language, and conventions; avoid jargon.</div>
+          <div class="heuristic-violation" data-kind="heuristic">
+            <div class="status-row">
+              <select class="heuristic-status-select select-control" aria-label="Status">
+                <option value="na">N/A</option>
+                <option value="pass">Pass</option>
+                <option value="fail">Fail</option>
+              </select>
+              <div class="fail-only">
+                <div class="fail-only-row">
+                <select class="heuristic-severity-select select-control" aria-label="Severity">
+                  <option value="critical">Critical</option>
+                  <option value="high">High</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="low">Low</option>
+                </select>
+                <select class="heuristic-priority-select select-control" aria-label="Priority">
+                  <option value="p1">P1</option>
+                  <option value="p2" selected>P2</option>
+                  <option value="p3">P3</option>
+                </select>
+                </div>
+                <textarea placeholder="Recommended fix (only when Fail)..." rows="2" class="fix-text heuristic-fix-text"></textarea>
+              </div>
+            </div>
+            <textarea placeholder="Notes / evidence (shown in summary when Fail)" rows="1" class="heuristic-desc-text"></textarea>
+            <div class="attach-controls" data-attach-scope="heuristic"></div>
+          </div>
+        </div>
+      </li>
+      <li>
+        <span class="heuristic-num">3</span>
+        <div class="heuristic-content">
+          <div class="heuristic-title">User control and freedom</div>
+          <div class="heuristic-desc">Support undo, redo, and clear exit paths from unintended states.</div>
+          <div class="heuristic-violation" data-kind="heuristic">
+            <div class="status-row">
+              <select class="heuristic-status-select select-control" aria-label="Status">
+                <option value="na">N/A</option>
+                <option value="pass">Pass</option>
+                <option value="fail">Fail</option>
+              </select>
+              <div class="fail-only">
+                <div class="fail-only-row">
+                <select class="heuristic-severity-select select-control" aria-label="Severity">
+                  <option value="critical">Critical</option>
+                  <option value="high">High</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="low">Low</option>
+                </select>
+                <select class="heuristic-priority-select select-control" aria-label="Priority">
+                  <option value="p1">P1</option>
+                  <option value="p2" selected>P2</option>
+                  <option value="p3">P3</option>
+                </select>
+                </div>
+                <textarea placeholder="Recommended fix (only when Fail)..." rows="2" class="fix-text heuristic-fix-text"></textarea>
+              </div>
+            </div>
+            <textarea placeholder="Notes / evidence (shown in summary when Fail)" rows="1" class="heuristic-desc-text"></textarea>
+            <div class="attach-controls" data-attach-scope="heuristic"></div>
+          </div>
+        </div>
+      </li>
+      <li>
+        <span class="heuristic-num">4</span>
+        <div class="heuristic-content">
+          <div class="heuristic-title">Consistency and standards</div>
+          <div class="heuristic-desc">Follow platform and internal conventions; don’t make users guess.</div>
+          <div class="heuristic-violation" data-kind="heuristic">
+            <div class="status-row">
+              <select class="heuristic-status-select select-control" aria-label="Status">
+                <option value="na">N/A</option>
+                <option value="pass">Pass</option>
+                <option value="fail">Fail</option>
+              </select>
+              <div class="fail-only">
+                <div class="fail-only-row">
+                <select class="heuristic-severity-select select-control" aria-label="Severity">
+                  <option value="critical">Critical</option>
+                  <option value="high">High</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="low">Low</option>
+                </select>
+                <select class="heuristic-priority-select select-control" aria-label="Priority">
+                  <option value="p1">P1</option>
+                  <option value="p2" selected>P2</option>
+                  <option value="p3">P3</option>
+                </select>
+                </div>
+                <textarea placeholder="Recommended fix (only when Fail)..." rows="2" class="fix-text heuristic-fix-text"></textarea>
+              </div>
+            </div>
+            <textarea placeholder="Notes / evidence (shown in summary when Fail)" rows="1" class="heuristic-desc-text"></textarea>
+            <div class="attach-controls" data-attach-scope="heuristic"></div>
+          </div>
+        </div>
+      </li>
+      <li>
+        <span class="heuristic-num">5</span>
+        <div class="heuristic-content">
+          <div class="heuristic-title">Error prevention</div>
+          <div class="heuristic-desc">Prevent errors with constraints, confirmations, and clear affordances.</div>
+          <div class="heuristic-violation" data-kind="heuristic">
+            <div class="status-row">
+              <select class="heuristic-status-select select-control" aria-label="Status">
+                <option value="na">N/A</option>
+                <option value="pass">Pass</option>
+                <option value="fail">Fail</option>
+              </select>
+              <div class="fail-only">
+                <div class="fail-only-row">
+                <select class="heuristic-severity-select select-control" aria-label="Severity">
+                  <option value="critical">Critical</option>
+                  <option value="high">High</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="low">Low</option>
+                </select>
+                <select class="heuristic-priority-select select-control" aria-label="Priority">
+                  <option value="p1">P1</option>
+                  <option value="p2" selected>P2</option>
+                  <option value="p3">P3</option>
+                </select>
+                </div>
+                <textarea placeholder="Recommended fix (only when Fail)..." rows="2" class="fix-text heuristic-fix-text"></textarea>
+              </div>
+            </div>
+            <textarea placeholder="Notes / evidence (shown in summary when Fail)" rows="1" class="heuristic-desc-text"></textarea>
+            <div class="attach-controls" data-attach-scope="heuristic"></div>
+          </div>
+        </div>
+      </li>
+      <li>
+        <span class="heuristic-num">6</span>
+        <div class="heuristic-content">
+          <div class="heuristic-title">Recognition rather than recall</div>
+          <div class="heuristic-desc">Minimize memory load; make options and instructions visible or easily retrievable.</div>
+          <div class="heuristic-violation" data-kind="heuristic">
+            <div class="status-row">
+              <select class="heuristic-status-select select-control" aria-label="Status">
+                <option value="na">N/A</option>
+                <option value="pass">Pass</option>
+                <option value="fail">Fail</option>
+              </select>
+              <div class="fail-only">
+                <div class="fail-only-row">
+                <select class="heuristic-severity-select select-control" aria-label="Severity">
+                  <option value="critical">Critical</option>
+                  <option value="high">High</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="low">Low</option>
+                </select>
+                <select class="heuristic-priority-select select-control" aria-label="Priority">
+                  <option value="p1">P1</option>
+                  <option value="p2" selected>P2</option>
+                  <option value="p3">P3</option>
+                </select>
+                </div>
+                <textarea placeholder="Recommended fix (only when Fail)..." rows="2" class="fix-text heuristic-fix-text"></textarea>
+              </div>
+            </div>
+            <textarea placeholder="Notes / evidence (shown in summary when Fail)" rows="1" class="heuristic-desc-text"></textarea>
+            <div class="attach-controls" data-attach-scope="heuristic"></div>
+          </div>
+        </div>
+      </li>
+      <li>
+        <span class="heuristic-num">7</span>
+        <div class="heuristic-content">
+          <div class="heuristic-title">Flexibility and efficiency of use</div>
+          <div class="heuristic-desc">Support both novices and experts (shortcuts, accelerators, customization).</div>
+          <div class="heuristic-violation" data-kind="heuristic">
+            <div class="status-row">
+              <select class="heuristic-status-select select-control" aria-label="Status">
+                <option value="na">N/A</option>
+                <option value="pass">Pass</option>
+                <option value="fail">Fail</option>
+              </select>
+              <div class="fail-only">
+                <div class="fail-only-row">
+                <select class="heuristic-severity-select select-control" aria-label="Severity">
+                  <option value="critical">Critical</option>
+                  <option value="high">High</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="low">Low</option>
+                </select>
+                <select class="heuristic-priority-select select-control" aria-label="Priority">
+                  <option value="p1">P1</option>
+                  <option value="p2" selected>P2</option>
+                  <option value="p3">P3</option>
+                </select>
+                </div>
+                <textarea placeholder="Recommended fix (only when Fail)..." rows="2" class="fix-text heuristic-fix-text"></textarea>
+              </div>
+            </div>
+            <textarea placeholder="Notes / evidence (shown in summary when Fail)" rows="1" class="heuristic-desc-text"></textarea>
+            <div class="attach-controls" data-attach-scope="heuristic"></div>
+          </div>
+        </div>
+      </li>
+      <li>
+        <span class="heuristic-num">8</span>
+        <div class="heuristic-content">
+          <div class="heuristic-title">Aesthetic and minimalist design</div>
+          <div class="heuristic-desc">Avoid irrelevant information; every element should have a purpose.</div>
+          <div class="heuristic-violation" data-kind="heuristic">
+            <div class="status-row">
+              <select class="heuristic-status-select select-control" aria-label="Status">
+                <option value="na">N/A</option>
+                <option value="pass">Pass</option>
+                <option value="fail">Fail</option>
+              </select>
+              <div class="fail-only">
+                <div class="fail-only-row">
+                <select class="heuristic-severity-select select-control" aria-label="Severity">
+                  <option value="critical">Critical</option>
+                  <option value="high">High</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="low">Low</option>
+                </select>
+                <select class="heuristic-priority-select select-control" aria-label="Priority">
+                  <option value="p1">P1</option>
+                  <option value="p2" selected>P2</option>
+                  <option value="p3">P3</option>
+                </select>
+                </div>
+                <textarea placeholder="Recommended fix (only when Fail)..." rows="2" class="fix-text heuristic-fix-text"></textarea>
+              </div>
+            </div>
+            <textarea placeholder="Notes / evidence (shown in summary when Fail)" rows="1" class="heuristic-desc-text"></textarea>
+            <div class="attach-controls" data-attach-scope="heuristic"></div>
+          </div>
+        </div>
+      </li>
+      <li>
+        <span class="heuristic-num">9</span>
+        <div class="heuristic-content">
+          <div class="heuristic-title">Help users recognize, diagnose, and recover from errors</div>
+          <div class="heuristic-desc">Use plain language; suggest constructive, specific solutions.</div>
+          <div class="heuristic-violation" data-kind="heuristic">
+            <div class="status-row">
+              <select class="heuristic-status-select select-control" aria-label="Status">
+                <option value="na">N/A</option>
+                <option value="pass">Pass</option>
+                <option value="fail">Fail</option>
+              </select>
+              <div class="fail-only">
+                <div class="fail-only-row">
+                <select class="heuristic-severity-select select-control" aria-label="Severity">
+                  <option value="critical">Critical</option>
+                  <option value="high">High</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="low">Low</option>
+                </select>
+                <select class="heuristic-priority-select select-control" aria-label="Priority">
+                  <option value="p1">P1</option>
+                  <option value="p2" selected>P2</option>
+                  <option value="p3">P3</option>
+                </select>
+                </div>
+                <textarea placeholder="Recommended fix (only when Fail)..." rows="2" class="fix-text heuristic-fix-text"></textarea>
+              </div>
+            </div>
+            <textarea placeholder="Notes / evidence (shown in summary when Fail)" rows="1" class="heuristic-desc-text"></textarea>
+            <div class="attach-controls" data-attach-scope="heuristic"></div>
+          </div>
+        </div>
+      </li>
+      <li>
+        <span class="heuristic-num">10</span>
+        <div class="heuristic-content">
+          <div class="heuristic-title">Help and documentation</div>
+          <div class="heuristic-desc">Provide easy-to-find, task-focused help when needed.</div>
+          <div class="heuristic-violation" data-kind="heuristic">
+            <div class="status-row">
+              <select class="heuristic-status-select" aria-label="Status">
+                <option value="na">N/A</option>
+                <option value="pass">Pass</option>
+                <option value="fail">Fail</option>
+              </select>
+              <div class="fail-only">
+                <select class="heuristic-severity-select" aria-label="Severity">
+                  <option value="critical">Critical</option>
+                  <option value="high">High</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="low">Low</option>
+                </select>
+                <select class="heuristic-priority-select" aria-label="Priority">
+                  <option value="p1">P1</option>
+                  <option value="p2" selected>P2</option>
+                  <option value="p3">P3</option>
+                </select>
+              </div>
+            </div>
+            <textarea placeholder="Notes / evidence (shown in summary when Fail)" rows="1" class="heuristic-desc-text"></textarea>
+            <div class="attach-controls" data-attach-scope="heuristic"></div>
+          </div>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>WCAG accessibility compliance</h2>
+    <p style="margin: 0 0 1rem 0; font-size: 0.875rem; color: var(--ink-muted);">
+      Check pass/fail and add notes. Level A and AA criteria are included.
+    </p>
+    <ol class="heuristics-list wcag-list">
+      <li>
+        <span class="heuristic-num">1</span>
+        <div class="heuristic-content">
+          <div class="heuristic-title">1.1.1 Non-text content <span class="wcag-level">A</span></div>
+          <div class="heuristic-desc">Provide text alternatives for images, icons, and charts.</div>
+          <div class="heuristic-violation wcag-item" data-kind="wcag">
+            <div class="status-row">
+              <select class="wcag-status-select select-control" aria-label="Status">
+                <option value="na">N/A</option>
+                <option value="pass">Pass</option>
+                <option value="fail">Fail</option>
+              </select>
+              <div class="fail-only">
+                <div class="fail-only-row">
+                  <select class="wcag-severity-select select-control" aria-label="Severity">
+                    <option value="critical">Critical</option>
+                    <option value="high">High</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="low">Low</option>
+                  </select>
+                  <select class="wcag-priority-select select-control" aria-label="Priority">
+                    <option value="p1">P1</option>
+                    <option value="p2" selected>P2</option>
+                    <option value="p3">P3</option>
+                  </select>
+                </div>
+                <textarea placeholder="Recommended fix (only when Fail)..." rows="2" class="fix-text wcag-fix-text"></textarea>
+              </div>
+            </div>
+            <textarea placeholder="Notes / evidence (shown in summary when Fail)" rows="1" class="wcag-notes-text"></textarea>
+            <div class="attach-controls" data-attach-scope="wcag"></div>
+          </div>
+        </div>
+      </li>
+      <li>
+        <span class="heuristic-num">2</span>
+        <div class="heuristic-content">
+          <div class="heuristic-title">1.3.1 Info and relationships <span class="wcag-level">A</span></div>
+          <div class="heuristic-desc">Ensure headings, labels, and relationships are programmatically determinable.</div>
+          <div class="heuristic-violation wcag-item" data-kind="wcag">
+            <div class="status-row">
+              <select class="wcag-status-select select-control" aria-label="Status">
+                <option value="na">N/A</option>
+                <option value="pass">Pass</option>
+                <option value="fail">Fail</option>
+              </select>
+              <div class="fail-only">
+                <div class="fail-only-row">
+                  <select class="wcag-severity-select select-control" aria-label="Severity">
+                    <option value="critical">Critical</option>
+                    <option value="high">High</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="low">Low</option>
+                  </select>
+                  <select class="wcag-priority-select select-control" aria-label="Priority">
+                    <option value="p1">P1</option>
+                    <option value="p2" selected>P2</option>
+                    <option value="p3">P3</option>
+                  </select>
+                </div>
+                <textarea placeholder="Recommended fix (only when Fail)..." rows="2" class="fix-text wcag-fix-text"></textarea>
+              </div>
+            </div>
+            <textarea placeholder="Notes / evidence (shown in summary when Fail)" rows="1" class="wcag-notes-text"></textarea>
+            <div class="attach-controls" data-attach-scope="wcag"></div>
+          </div>
+        </div>
+      </li>
+      <li>
+        <span class="heuristic-num">3</span>
+        <div class="heuristic-content">
+          <div class="heuristic-title">1.4.3 Contrast (minimum) <span class="wcag-level">AA</span></div>
+          <div class="heuristic-desc">Text contrast ratio meets minimums (4.5:1 normal; 3:1 large).</div>
+          <div class="heuristic-violation wcag-item" data-kind="wcag">
+            <div class="status-row">
+              <select class="wcag-status-select select-control" aria-label="Status">
+                <option value="na">N/A</option>
+                <option value="pass">Pass</option>
+                <option value="fail">Fail</option>
+              </select>
+              <div class="fail-only">
+                <div class="fail-only-row">
+                  <select class="wcag-severity-select select-control" aria-label="Severity">
+                    <option value="critical">Critical</option>
+                    <option value="high">High</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="low">Low</option>
+                  </select>
+                  <select class="wcag-priority-select select-control" aria-label="Priority">
+                    <option value="p1">P1</option>
+                    <option value="p2" selected>P2</option>
+                    <option value="p3">P3</option>
+                  </select>
+                </div>
+                <textarea placeholder="Recommended fix (only when Fail)..." rows="2" class="fix-text wcag-fix-text"></textarea>
+              </div>
+            </div>
+            <textarea placeholder="Notes / evidence (shown in summary when Fail)" rows="1" class="wcag-notes-text"></textarea>
+            <div class="attach-controls" data-attach-scope="wcag"></div>
+          </div>
+        </div>
+      </li>
+      <li>
+        <span class="heuristic-num">4</span>
+        <div class="heuristic-content">
+          <div class="heuristic-title">2.1.1 Keyboard <span class="wcag-level">A</span></div>
+          <div class="heuristic-desc">All functionality is available via keyboard.</div>
+          <div class="heuristic-violation wcag-item" data-kind="wcag">
+            <div class="status-row">
+              <select class="wcag-status-select select-control" aria-label="Status">
+                <option value="na">N/A</option>
+                <option value="pass">Pass</option>
+                <option value="fail">Fail</option>
+              </select>
+              <div class="fail-only">
+                <div class="fail-only-row">
+                  <select class="wcag-severity-select select-control" aria-label="Severity">
+                    <option value="critical">Critical</option>
+                    <option value="high">High</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="low">Low</option>
+                  </select>
+                  <select class="wcag-priority-select select-control" aria-label="Priority">
+                    <option value="p1">P1</option>
+                    <option value="p2" selected>P2</option>
+                    <option value="p3">P3</option>
+                  </select>
+                </div>
+                <textarea placeholder="Recommended fix (only when Fail)..." rows="2" class="fix-text wcag-fix-text"></textarea>
+              </div>
+            </div>
+            <textarea placeholder="Notes / evidence (shown in summary when Fail)" rows="1" class="wcag-notes-text"></textarea>
+            <div class="attach-controls" data-attach-scope="wcag"></div>
+          </div>
+        </div>
+      </li>
+      <li>
+        <span class="heuristic-num">5</span>
+        <div class="heuristic-content">
+          <div class="heuristic-title">2.4.3 Focus order <span class="wcag-level">A</span></div>
+          <div class="heuristic-desc">Focus order is logical and predictable.</div>
+          <div class="heuristic-violation wcag-item" data-kind="wcag">
+            <div class="status-row">
+              <select class="wcag-status-select select-control" aria-label="Status">
+                <option value="na">N/A</option>
+                <option value="pass">Pass</option>
+                <option value="fail">Fail</option>
+              </select>
+              <div class="fail-only">
+                <div class="fail-only-row">
+                  <select class="wcag-severity-select select-control" aria-label="Severity">
+                    <option value="critical">Critical</option>
+                    <option value="high">High</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="low">Low</option>
+                  </select>
+                  <select class="wcag-priority-select select-control" aria-label="Priority">
+                    <option value="p1">P1</option>
+                    <option value="p2" selected>P2</option>
+                    <option value="p3">P3</option>
+                  </select>
+                </div>
+                <textarea placeholder="Recommended fix (only when Fail)..." rows="2" class="fix-text wcag-fix-text"></textarea>
+              </div>
+            </div>
+            <textarea placeholder="Notes / evidence (shown in summary when Fail)" rows="1" class="wcag-notes-text"></textarea>
+            <div class="attach-controls" data-attach-scope="wcag"></div>
+          </div>
+        </div>
+      </li>
+      <li>
+        <span class="heuristic-num">6</span>
+        <div class="heuristic-content">
+          <div class="heuristic-title">2.4.7 Focus visible <span class="wcag-level">AA</span></div>
+          <div class="heuristic-desc">Keyboard focus indicator is visible.</div>
+          <div class="heuristic-violation wcag-item" data-kind="wcag">
+            <div class="status-row">
+              <select class="wcag-status-select select-control" aria-label="Status">
+                <option value="na">N/A</option>
+                <option value="pass">Pass</option>
+                <option value="fail">Fail</option>
+              </select>
+              <div class="fail-only">
+                <div class="fail-only-row">
+                  <select class="wcag-severity-select select-control" aria-label="Severity">
+                    <option value="critical">Critical</option>
+                    <option value="high">High</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="low">Low</option>
+                  </select>
+                  <select class="wcag-priority-select select-control" aria-label="Priority">
+                    <option value="p1">P1</option>
+                    <option value="p2" selected>P2</option>
+                    <option value="p3">P3</option>
+                  </select>
+                </div>
+                <textarea placeholder="Recommended fix (only when Fail)..." rows="2" class="fix-text wcag-fix-text"></textarea>
+              </div>
+            </div>
+            <textarea placeholder="Notes / evidence (shown in summary when Fail)" rows="1" class="wcag-notes-text"></textarea>
+            <div class="attach-controls" data-attach-scope="wcag"></div>
+          </div>
+        </div>
+      </li>
+      <li>
+        <span class="heuristic-num">7</span>
+        <div class="heuristic-content">
+          <div class="heuristic-title">3.3.1 Error identification <span class="wcag-level">A</span></div>
+          <div class="heuristic-desc">Errors are identified and described in text.</div>
+          <div class="heuristic-violation wcag-item" data-kind="wcag">
+            <div class="status-row">
+              <select class="wcag-status-select select-control" aria-label="Status">
+                <option value="na">N/A</option>
+                <option value="pass">Pass</option>
+                <option value="fail">Fail</option>
+              </select>
+              <div class="fail-only">
+                <div class="fail-only-row">
+                  <select class="wcag-severity-select select-control" aria-label="Severity">
+                    <option value="critical">Critical</option>
+                    <option value="high">High</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="low">Low</option>
+                  </select>
+                  <select class="wcag-priority-select select-control" aria-label="Priority">
+                    <option value="p1">P1</option>
+                    <option value="p2" selected>P2</option>
+                    <option value="p3">P3</option>
+                  </select>
+                </div>
+                <textarea placeholder="Recommended fix (only when Fail)..." rows="2" class="fix-text wcag-fix-text"></textarea>
+              </div>
+            </div>
+            <textarea placeholder="Notes / evidence (shown in summary when Fail)" rows="1" class="wcag-notes-text"></textarea>
+            <div class="attach-controls" data-attach-scope="wcag"></div>
+          </div>
+        </div>
+      </li>
+      <li>
+        <span class="heuristic-num">8</span>
+        <div class="heuristic-content">
+          <div class="heuristic-title">4.1.2 Name, role, value <span class="wcag-level">A</span></div>
+          <div class="heuristic-desc">UI components expose accessible name, role, and value.</div>
+          <div class="heuristic-violation wcag-item" data-kind="wcag">
+            <div class="status-row">
+              <select class="wcag-status-select select-control" aria-label="Status">
+                <option value="na">N/A</option>
+                <option value="pass">Pass</option>
+                <option value="fail">Fail</option>
+              </select>
+              <div class="fail-only">
+                <div class="fail-only-row">
+                  <select class="wcag-severity-select select-control" aria-label="Severity">
+                    <option value="critical">Critical</option>
+                    <option value="high">High</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="low">Low</option>
+                  </select>
+                  <select class="wcag-priority-select select-control" aria-label="Priority">
+                    <option value="p1">P1</option>
+                    <option value="p2" selected>P2</option>
+                    <option value="p3">P3</option>
+                  </select>
+                </div>
+                <textarea placeholder="Recommended fix (only when Fail)..." rows="2" class="fix-text wcag-fix-text"></textarea>
+              </div>
+            </div>
+            <textarea placeholder="Notes / evidence (shown in summary when Fail)" rows="1" class="wcag-notes-text"></textarea>
+            <div class="attach-controls" data-attach-scope="wcag"></div>
+          </div>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="priority-summary-section">
+    <h2>Priority ranking summary</h2>
+    <p style="margin: 0 0 1rem 0; font-size: 0.875rem; color: var(--ink-muted);">
+      Auto-generated from priorities set on issues and recommendations above. P1 = Must fix, P2 = Should fix, P3 = Nice to have.
+    </p>
+    <div id="priority-summary" class="priority-summary" aria-live="polite">
+      <!-- Filled by JavaScript -->
+    </div>
+  </section>
+
+  <script>
+    function makeAttachmentControls() {
+      var wrap = document.createElement('div');
+      wrap.className = 'attach-controls';
+      wrap.innerHTML =
+        '<div class="attach-row">' +
+          '<button type="button" class="attach-button">Attach image…</button>' +
+          '<button type="button" class="attach-button attach-clear" style="display:none">Remove</button>' +
+          '<input type="file" accept="image/*" class="attach-file" style="display:none">' +
+        '</div>' +
+        '<img class="attached-image" alt="Attachment preview">' +
+        '<input type="text" class="caption-input" placeholder="Optional caption…">';
+      return wrap;
+    }
+
+    function bindAttachmentControls(container, onChange) {
+      if (!container) return;
+      // container is the attach-controls element (preferred). If a parent is passed, find one.
+      var controls = container.classList && container.classList.contains('attach-controls')
+        ? container
+        : container.querySelector && container.querySelector('.attach-controls');
+      if (!controls) return;
+      // Ensure it has our expected internal structure (for legacy markup)
+      if (!controls.querySelector('.attach-file')) {
+        controls.innerHTML = makeAttachmentControls().innerHTML;
+      }
+      var button = controls.querySelector('.attach-button');
+      var clearBtn = controls.querySelector('.attach-clear');
+      var fileInput = controls.querySelector('.attach-file');
+      var img = controls.querySelector('.attached-image');
+      var caption = controls.querySelector('.caption-input');
+
+      function setHasImage(has) {
+        img.style.display = has ? 'block' : 'none';
+        caption.style.display = has ? 'block' : 'none';
+        clearBtn.style.display = has ? 'inline-block' : 'none';
+      }
+
+      button.addEventListener('click', function() {
+        fileInput.click();
+      });
+
+      fileInput.addEventListener('change', function(e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function(ev) {
+          img.src = ev.target.result;
+          setHasImage(true);
+          if (onChange) onChange();
+        };
+        reader.readAsDataURL(file);
+      });
+
+      clearBtn.addEventListener('click', function() {
+        img.src = '';
+        fileInput.value = '';
+        caption.value = '';
+        setHasImage(false);
+        if (onChange) onChange();
+      });
+
+      caption.addEventListener('input', function() {
+        if (onChange) onChange();
+      });
+
+      // initialize
+      setHasImage(!!img.src);
+    }
+
+    function getAttachmentData(container) {
+      var img = container.querySelector('.attached-image');
+      var caption = container.querySelector('.caption-input');
+      var src = img && img.src ? img.src : '';
+      return {
+        imageDataUrl: src && src.startsWith('data:') ? src : '',
+        caption: caption ? caption.value : ''
+      };
+    }
+
+    function setAttachmentData(container, data) {
+      // container can be the attach-controls or a parent (row/item); find attach-controls first
+      var host = container.classList && container.classList.contains('attach-controls')
+        ? container
+        : container.querySelector && container.querySelector('.attach-controls');
+      if (!host) return;
+      var img = host.querySelector('.attached-image');
+      var caption = host.querySelector('.caption-input');
+      var clearBtn = host.querySelector('.attach-clear');
+      if (!img || !caption) return;
+      img.src = data && data.imageDataUrl ? data.imageDataUrl : '';
+      caption.value = data && data.caption ? data.caption : '';
+      var has = !!img.src;
+      img.style.display = has ? 'block' : 'none';
+      caption.style.display = has ? 'block' : 'none';
+      if (clearBtn) clearBtn.style.display = has ? 'inline-block' : 'none';
+    }
+
+    function applyStatusStyling(sel, kind) {
+      var base = (kind === 'heuristic') ? 'heuristic-status' : 'wcag-status';
+      sel.classList.remove(base + '-pass', base + '-fail', base + '-na');
+      if (sel.value === 'pass') sel.classList.add(base + '-pass');
+      else if (sel.value === 'fail') sel.classList.add(base + '-fail');
+      else sel.classList.add(base + '-na');
+    }
+
+    function toggleFailOnly(container, isFail) {
+      if (isFail) container.classList.add('is-fail');
+      else container.classList.remove('is-fail');
+    }
+
+    var issueRowHtml =
+      '<td><select class="severity-select select-control" aria-label="Severity"><option value="critical">Critical</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></td>' +
+      '<td><select class="issue-priority-select select-control" aria-label="Priority"><option value="p1">P1</option><option value="p2" selected>P2</option><option value="p3">P3</option></select></td>' +
+      '<td>' +
+        '<textarea placeholder="Describe the issue…" rows="2" class="issue-desc" style="width:100%; font-family:inherit; font-size:inherit; padding:0.5rem; border:1px solid var(--border); border-radius:4px; resize:vertical;"></textarea>' +
+        '<textarea placeholder="Recommended fix…" rows="2" class="issue-fix" style="width:100%; margin-top:0.5rem; font-family:inherit; font-size:inherit; padding:0.5rem; border:1px solid var(--border); border-radius:4px; resize:vertical;"></textarea>' +
+        '<div class="attach-controls"></div>' +
+      '</td>';
+
+    function addIssueRow() {
+      var tbody = document.querySelector('.issues-table tbody');
+      var row = document.createElement('tr');
+      row.innerHTML = issueRowHtml;
+      tbody.appendChild(row);
+      row.querySelector('.issue-priority-select').addEventListener('change', refreshPrioritySummary);
+      row.querySelector('.issue-desc').addEventListener('input', refreshPrioritySummary);
+      row.querySelector('.issue-fix').addEventListener('input', refreshPrioritySummary);
+      bindAttachmentControls(row.querySelector('td:last-child .attach-controls'), refreshPrioritySummary);
+    }
+
+    function refreshPrioritySummary() {
+      var p1 = [], p2 = [], p3 = [];
+      var issueRows = document.querySelectorAll('.issues-table tbody tr');
+      issueRows.forEach(function(row) {
+        var sel = row.querySelector('.issue-priority-select');
+        var desc = row.querySelector('.issue-desc');
+        var fix = row.querySelector('.issue-fix');
+        var priority = sel ? sel.value : 'p2';
+        var text = (desc && desc.value) ? desc.value.trim() : '';
+        if (!text) return;
+        var fixText = (fix && fix.value) ? fix.value.trim() : '';
+        var combined = fixText ? (text + ' — Fix: ' + fixText) : text;
+        var item = { type: 'Issue', text: combined };
+        if (priority === 'p1') p1.push(item);
+        else if (priority === 'p2') p2.push(item);
+        else p3.push(item);
+      });
+
+      // Heuristic failures only
+      document.querySelectorAll('.heuristics-list li').forEach(function(li, index) {
+        var block = li.querySelector('.heuristic-violation');
+        if (!block) return;
+        var statusSel = block.querySelector('.heuristic-status-select');
+        if (!statusSel || statusSel.value !== 'fail') return;
+        var prioritySel = block.querySelector('.heuristic-priority-select');
+        var textArea = block.querySelector('.heuristic-desc-text');
+        var fixArea = block.querySelector('.heuristic-fix-text');
+        var priority = prioritySel ? prioritySel.value : 'p2';
+        var text = textArea && textArea.value ? textArea.value.trim() : '';
+        var fixText = fixArea && fixArea.value ? fixArea.value.trim() : '';
+        var combined = (text || '(No notes provided)') + (fixText ? (' — Fix: ' + fixText) : '');
+        var item = { type: 'Heuristic ' + (index + 1), text: combined };
+        if (priority === 'p1') p1.push(item);
+        else if (priority === 'p2') p2.push(item);
+        else p3.push(item);
+      });
+
+      // WCAG failures only
+      document.querySelectorAll('.wcag-list li').forEach(function(li) {
+        var block = li.querySelector('.wcag-item');
+        if (!block) return;
+        var statusSel = block.querySelector('.wcag-status-select');
+        if (!statusSel || statusSel.value !== 'fail') return;
+        var prioritySel = block.querySelector('.wcag-priority-select');
+        var title = li.querySelector('.heuristic-title');
+        var notes = block.querySelector('.wcag-notes-text');
+        var fixArea = block.querySelector('.wcag-fix-text');
+        var priority = prioritySel ? prioritySel.value : 'p2';
+        var titleText = title ? title.textContent.replace(/\s+/g, ' ').trim() : 'WCAG item';
+        var noteText = notes && notes.value ? notes.value.trim() : '';
+        var fixText = fixArea && fixArea.value ? fixArea.value.trim() : '';
+        var combined = titleText + (noteText ? (' — ' + noteText) : '') + (fixText ? (' — Fix: ' + fixText) : '');
+        var it = { type: 'WCAG', text: combined };
+        if (priority === 'p1') p1.push(it);
+        else if (priority === 'p2') p2.push(it);
+        else p3.push(it);
+      });
+      var html = '';
+      var labels = { p1: 'P1 — Must fix', p2: 'P2 — Should fix', p3: 'P3 — Nice to have' };
+      [['p1', p1], ['p2', p2], ['p3', p3]].forEach(function(entry) {
+        var key = entry[0], items = entry[1];
+        html += '<div class="priority-summary-group">';
+        html += '<h3 class="priority-' + key + '">' + labels[key] + '</h3>';
+        if (items.length === 0) {
+          html += '<p class="priority-summary-empty">No items tagged as ' + key.toUpperCase() + '</p>';
+        } else {
+          html += '<ul>';
+          items.forEach(function(it) {
+            html += '<li><span class="item-type">' + it.type + ':</span> ' + escapeHtml(it.text) + '</li>';
+          });
+          html += '</ul>';
+        }
+        html += '</div>';
+      });
+      var el = document.getElementById('priority-summary');
+      if (el) el.innerHTML = html;
+    }
+
+    function escapeHtml(s) {
+      var div = document.createElement('div');
+      div.textContent = s;
+      return div.innerHTML;
+    }
+
+    function updateWcagStatusStyles() {
+      // Backward-compatible no-op (WCAG is now bound via bindWcagEvents)
+      document.querySelectorAll('.wcag-status-select').forEach(function(sel) {
+        applyStatusStyling(sel, 'wcag');
+      });
+    }
+
+    function bindHeuristicEvents() {
+      document.querySelectorAll('.heuristic-violation').forEach(function(block) {
+        var statusSel = block.querySelector('.heuristic-status-select');
+        var prioritySel = block.querySelector('.heuristic-priority-select');
+        var textArea = block.querySelector('.heuristic-desc-text');
+        var fixArea = block.querySelector('.heuristic-fix-text');
+        if (statusSel) {
+          statusSel.addEventListener('change', function() {
+            applyStatusStyling(statusSel, 'heuristic');
+            toggleFailOnly(block, statusSel.value === 'fail');
+            refreshPrioritySummary();
+          });
+          applyStatusStyling(statusSel, 'heuristic');
+          toggleFailOnly(block, statusSel.value === 'fail');
+        }
+        if (prioritySel) prioritySel.addEventListener('change', refreshPrioritySummary);
+        if (textArea) textArea.addEventListener('input', refreshPrioritySummary);
+        if (fixArea) fixArea.addEventListener('input', refreshPrioritySummary);
+
+        var attachHost = block.querySelector('.attach-controls');
+        if (attachHost) bindAttachmentControls(attachHost, refreshPrioritySummary);
+      });
+    }
+
+    function bindWcagEvents() {
+      document.querySelectorAll('.wcag-list li .wcag-item').forEach(function(block) {
+        var statusSel = block.querySelector('.wcag-status-select');
+        var priSel = block.querySelector('.wcag-priority-select');
+        var notes = block.querySelector('.wcag-notes-text');
+        var fixArea = block.querySelector('.wcag-fix-text');
+        if (statusSel) {
+          statusSel.addEventListener('change', function() {
+            applyStatusStyling(statusSel, 'wcag');
+            toggleFailOnly(block, statusSel.value === 'fail');
+            refreshPrioritySummary();
+          });
+          applyStatusStyling(statusSel, 'wcag');
+          toggleFailOnly(block, statusSel.value === 'fail');
+        }
+        if (priSel) priSel.addEventListener('change', refreshPrioritySummary);
+        if (notes) notes.addEventListener('input', refreshPrioritySummary);
+        if (fixArea) fixArea.addEventListener('input', refreshPrioritySummary);
+        var attachHost = block.querySelector('.attach-controls');
+        if (attachHost) bindAttachmentControls(attachHost, refreshPrioritySummary);
+      });
+    }
+
+    function bindIssueAttachments() {
+      document.querySelectorAll('.issues-table tbody tr').forEach(function(row) {
+        var host = row.querySelector('td:last-child .attach-controls');
+        if (host) bindAttachmentControls(host, refreshPrioritySummary);
+      });
+    }
+
+    function exportProgress() {
+      var data = {};
+      data.meta = {
+        application: document.querySelector('.meta strong[contenteditable]') ? document.querySelectorAll('.meta strong[contenteditable]')[0].textContent : '',
+        auditor: document.querySelectorAll('.meta strong[contenteditable]')[1] ? document.querySelectorAll('.meta strong[contenteditable]')[1].textContent : '',
+        date: document.querySelector('.audit-date-input') ? document.querySelector('.audit-date-input').value : ''
+      };
+      data.pageName = document.querySelector('.page-name input') ? document.querySelector('.page-name input').value : '';
+
+      data.issues = [];
+      document.querySelectorAll('.issues-table tbody tr').forEach(function(row) {
+        var severity = row.querySelector('.severity-select') ? row.querySelector('.severity-select').value : '';
+        var priority = row.querySelector('.issue-priority-select') ? row.querySelector('.issue-priority-select').value : '';
+        var desc = row.querySelector('.issue-desc') ? row.querySelector('.issue-desc').value : '';
+        var fix = row.querySelector('.issue-fix') ? row.querySelector('.issue-fix').value : '';
+        var attach = getAttachmentData(row.querySelector('td:last-child .attach-controls'));
+        data.issues.push({ severity: severity, priority: priority, description: desc, recommendedFix: fix, attachment: attach });
+      });
+
+      data.heuristics = [];
+      document.querySelectorAll('.heuristics-list li').forEach(function(li, index) {
+        var block = li.querySelector('.heuristic-violation');
+        if (!block) return;
+        var status = block.querySelector('.heuristic-status-select') ? block.querySelector('.heuristic-status-select').value : 'na';
+        var severity = block.querySelector('.heuristic-severity-select') ? block.querySelector('.heuristic-severity-select').value : '';
+        var priority = block.querySelector('.heuristic-priority-select') ? block.querySelector('.heuristic-priority-select').value : '';
+        var notes = block.querySelector('.heuristic-desc-text') ? block.querySelector('.heuristic-desc-text').value : '';
+        var fix = block.querySelector('.heuristic-fix-text') ? block.querySelector('.heuristic-fix-text').value : '';
+        var attach = getAttachmentData(block.querySelector('.attach-controls') || block);
+        data.heuristics.push({ index: index + 1, status: status, severity: severity, priority: priority, notes: notes, recommendedFix: fix, attachment: attach });
+      });
+
+      data.wcag = [];
+      document.querySelectorAll('.wcag-list li').forEach(function(li, idx) {
+        var block = li.querySelector('.wcag-item');
+        if (!block) return;
+        var title = li.querySelector('.heuristic-title') ? li.querySelector('.heuristic-title').textContent.replace(/\s+/g, ' ').trim() : '';
+        var level = li.querySelector('.wcag-level') ? li.querySelector('.wcag-level').textContent.trim() : '';
+        var status = block.querySelector('.wcag-status-select') ? block.querySelector('.wcag-status-select').value : 'na';
+        var severity = block.querySelector('.wcag-severity-select') ? block.querySelector('.wcag-severity-select').value : '';
+        var priority = block.querySelector('.wcag-priority-select') ? block.querySelector('.wcag-priority-select').value : '';
+        var notes = block.querySelector('.wcag-notes-text') ? block.querySelector('.wcag-notes-text').value : '';
+        var fix = block.querySelector('.wcag-fix-text') ? block.querySelector('.wcag-fix-text').value : '';
+        var attach = getAttachmentData(block.querySelector('.attach-controls') || block);
+        data.wcag.push({ index: idx + 1, title: title, level: level, status: status, severity: severity, priority: priority, notes: notes, recommendedFix: fix, attachment: attach });
+      });
+
+      var json = JSON.stringify(data, null, 2);
+      var blob = new Blob([json], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'ux-audit-progress.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function importProgress(data) {
+      if (!data) return;
+      var metaStrong = document.querySelectorAll('.meta strong[contenteditable]');
+      if (data.meta) {
+        if (metaStrong[0] && typeof data.meta.application === 'string') metaStrong[0].textContent = data.meta.application;
+        if (metaStrong[1] && typeof data.meta.auditor === 'string') metaStrong[1].textContent = data.meta.auditor;
+        var dateInput = document.querySelector('.audit-date-input');
+        if (dateInput && typeof data.meta.date === 'string') dateInput.value = data.meta.date;
+      }
+      var pageInput = document.querySelector('.page-name input');
+      if (pageInput && typeof data.pageName === 'string') pageInput.value = data.pageName;
+
+      if (Array.isArray(data.issues)) {
+        var tbody = document.querySelector('.issues-table tbody');
+        tbody.innerHTML = '';
+        data.issues.forEach(function(it) {
+          var row = document.createElement('tr');
+          row.innerHTML = issueRowHtml;
+          tbody.appendChild(row);
+          if (row.querySelector('.severity-select')) row.querySelector('.severity-select').value = it.severity || 'medium';
+          if (row.querySelector('.issue-priority-select')) row.querySelector('.issue-priority-select').value = it.priority || 'p2';
+          if (row.querySelector('.issue-desc')) row.querySelector('.issue-desc').value = it.description || '';
+          if (row.querySelector('.issue-fix')) row.querySelector('.issue-fix').value = it.recommendedFix || '';
+          bindAttachmentControls(row.querySelector('td:last-child .attach-controls'), refreshPrioritySummary);
+          setAttachmentData(row.querySelector('td:last-child'), it.attachment || {});
+          row.querySelector('.issue-priority-select').addEventListener('change', refreshPrioritySummary);
+          row.querySelector('.issue-desc').addEventListener('input', refreshPrioritySummary);
+          row.querySelector('.issue-fix').addEventListener('input', refreshPrioritySummary);
+        });
+      }
+
+      if (Array.isArray(data.heuristics)) {
+        var blocks = document.querySelectorAll('.heuristics-list li .heuristic-violation');
+        data.heuristics.forEach(function(it, idx) {
+          var block = blocks[idx];
+          if (!block) return;
+          var statusSel = block.querySelector('.heuristic-status-select');
+          var sevSel = block.querySelector('.heuristic-severity-select');
+          var priSel = block.querySelector('.heuristic-priority-select');
+          var notes = block.querySelector('.heuristic-desc-text');
+          var fix = block.querySelector('.heuristic-fix-text');
+          if (statusSel) statusSel.value = it.status || 'na';
+          if (sevSel) sevSel.value = it.severity || 'medium';
+          if (priSel) priSel.value = it.priority || 'p2';
+          if (notes) notes.value = it.notes || '';
+          if (fix) fix.value = it.recommendedFix || '';
+          setAttachmentData(block, it.attachment || {});
+        });
+      }
+
+      if (Array.isArray(data.wcag)) {
+        var wcagEls = document.querySelectorAll('.wcag-list li .wcag-item');
+        data.wcag.forEach(function(it, idx) {
+          var el = wcagEls[idx];
+          if (!el) return;
+          var statusSel = el.querySelector('.wcag-status-select');
+          var sevSel = el.querySelector('.wcag-severity-select');
+          var priSel = el.querySelector('.wcag-priority-select');
+          var notes = el.querySelector('.wcag-notes-text');
+          var fix = el.querySelector('.wcag-fix-text');
+          if (statusSel) statusSel.value = it.status || 'na';
+          if (sevSel) sevSel.value = it.severity || 'medium';
+          if (priSel) priSel.value = it.priority || 'p2';
+          if (notes) notes.value = it.notes || '';
+          if (fix) fix.value = it.recommendedFix || '';
+          setAttachmentData(el, it.attachment || {});
+        });
+      }
+
+      bindIssueAttachments();
+      bindHeuristicEvents();
+      bindWcagEvents();
+      updateWcagStatusStyles();
+      refreshPrioritySummary();
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      refreshPrioritySummary();
+      document.querySelectorAll('.issue-priority-select').forEach(function(sel) {
+        sel.addEventListener('change', refreshPrioritySummary);
+      });
+      document.querySelectorAll('.issue-desc').forEach(function(ta) {
+        ta.addEventListener('input', refreshPrioritySummary);
+      });
+      document.querySelectorAll('.issue-fix').forEach(function(ta) {
+        ta.addEventListener('input', refreshPrioritySummary);
+      });
+      bindIssueAttachments();
+      bindHeuristicEvents();
+      bindWcagEvents();
+      updateWcagStatusStyles();
+
+      // Attachments in existing issue rows
+      document.querySelectorAll('.issues-table tbody tr').forEach(function(row) {
+        row.querySelector('.issue-priority-select').addEventListener('change', refreshPrioritySummary);
+        row.querySelector('.issue-desc').addEventListener('input', refreshPrioritySummary);
+        row.querySelector('.issue-fix').addEventListener('input', refreshPrioritySummary);
+      });
+
+      var saveBtn = document.getElementById('save-progress');
+      if (saveBtn) saveBtn.addEventListener('click', exportProgress);
+
+      var loadBtn = document.getElementById('load-progress');
+      var loadFile = document.getElementById('load-progress-file');
+      if (loadBtn && loadFile) {
+        loadBtn.addEventListener('click', function() { loadFile.click(); });
+        loadFile.addEventListener('change', function(e) {
+          var file = e.target.files && e.target.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function(ev) {
+            try {
+              var data = JSON.parse(ev.target.result);
+              importProgress(data);
+            } catch (err) {
+              alert('Could not load JSON file.');
+            }
+          };
+          reader.readAsText(file);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
